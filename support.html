@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JCC Laser Support</title>
+<style>
+body {
+    background: #0f0f0f;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.chat-box {
+    width: 400px;
+    background: #1a1a1a;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+.header {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+.message {
+    margin: 10px 0;
+}
+.bot {
+    color: #ccc;
+}
+.user {
+    text-align: right;
+    color: #00d4ff;
+}
+.buttons button {
+    margin: 5px 0;
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background: #333;
+    color: #fff;
+    cursor: pointer;
+}
+.buttons button:hover {
+    background: #444;
+}
+</style>
+</head>
+
+<body>
+
+<div class="chat-box">
+    <div class="header">JCC Laser Assistant</div>
+    <div id="chat">
+        <div class="message bot">Hi! How can I help you today?</div>
+    </div>
+
+    <div class="buttons">
+        <button onclick="reply('order')">Track my order</button>
+        <button onclick="reply('time')">How long does engraving take?</button>
+        <button onclick="reply('custom')">Can I customize a product?</button>
+        <button onclick="reply('price')">Pricing info</button>
+    </div>
+</div>
+
+<script>
+function reply(type) {
+    const chat = document.getElementById("chat");
+
+    let userMsg = document.createElement("div");
+    userMsg.className = "message user";
+
+    let botMsg = document.createElement("div");
+    botMsg.className = "message bot";
+
+    if(type === "order"){
+        userMsg.innerText = "Track my order";
+        botMsg.innerText = "You can track your order using your personalized tracking page link sent after checkout.";
+    }
+    if(type === "time"){
+        userMsg.innerText = "How long does engraving take?";
+        botMsg.innerText = "Most orders are completed within 2–4 business days depending on customization.";
+    }
+    if(type === "custom"){
+        userMsg.innerText = "Can I customize a product?";
+        botMsg.innerText = "Yes! All of our products can be personalized with names, logos, or custom designs.";
+    }
+    if(type === "price"){
+        userMsg.innerText = "Pricing info";
+        botMsg.innerText = "Pricing varies by product and size. Visit our shop page or contact us for custom quotes.";
+    }
+
+    chat.appendChild(userMsg);
+    chat.appendChild(botMsg);
+    chat.scrollTop = chat.scrollHeight;
+}
+</script>
+
+</body>
+</html>
